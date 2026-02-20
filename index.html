@@ -40,6 +40,63 @@
             opacity: 0.7;
             font-size: 0.9em;
         }
+        
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confetti-fall linear infinite;
+            z-index: 1000;
+        }
+        
+        .confetti:nth-child(odd) {
+            background: #ff6b35;
+            width: 8px;
+            height: 12px;
+            animation-duration: 3s;
+        }
+        
+        .confetti:nth-child(even) {
+            background: #f7931e;
+            width: 12px;
+            height: 8px;
+            animation-duration: 2.5s;
+        }
+        
+        .confetti:nth-child(3n) {
+            background: #00f5ff;
+            border-radius: 50%;
+            animation-duration: 4s;
+        }
+        
+        .confetti:nth-child(4n) {
+            background: #7b68ee;
+            animation-duration: 2s;
+        }
+        
+        .confetti:nth-child(5n) {
+            background: #32cd32;
+            border-radius: 50%;
+            animation-duration: 3.5s;
+        }
+        
+        .confetti:nth-child(6n) {
+            background: #ff69b4;
+            animation-duration: 2.8s;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -59,11 +116,34 @@
         <div class="footer">
             <p>Deployed: <span id="timestamp"></span></p>
             <p>Built with ❤️ using OpenClaw automation</p>
+            <p>🎉 Now with celebratory confetti! ✌️</p>
         </div>
     </div>
     
     <script>
         document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Create falling confetti
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(confetti);
+            
+            // Remove confetti after animation completes
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+        
+        // Create confetti every 200ms
+        setInterval(createConfetti, 200);
+        
+        // Create initial burst of confetti
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => createConfetti(), Math.random() * 2000);
+        }
     </script>
 </body>
 </html>
